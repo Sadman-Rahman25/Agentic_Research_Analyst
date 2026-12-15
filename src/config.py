@@ -25,8 +25,31 @@ LANGSMITH_PROJECT: str = os.getenv("LANGSMITH_PROJECT", "agentic-research-analys
 
 # --- Models ---
 GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-GROQ_MODEL: str = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
-GROQ_FAST_MODEL: str = os.getenv("GROQ_FAST_MODEL", "llama-3.1-8b-instant")
+# Groq shut down llama-3.3-70b-versatile and llama-3.1-8b-instant on
+# 16 Aug 2026 ("model_decommissioned"), which broke every agent. These are
+# Groq's recommended replacements. Retired names that may still be set in
+# .env or Streamlit secrets are translated so old config keeps working.
+_RETIRED_GROQ_MODELS = {
+    "llama-3.3-70b-versatile": "openai/gpt-oss-120b",
+    "llama-3.1-70b-versatile": "openai/gpt-oss-120b",
+    "llama3-70b-8192": "openai/gpt-oss-120b",
+    "llama-3.1-8b-instant": "openai/gpt-oss-20b",
+    "llama3-8b-8192": "openai/gpt-oss-20b",
+    "qwen/qwen3-32b": "openai/gpt-oss-120b",
+    "meta-llama/llama-4-scout-17b-16e-instruct": "openai/gpt-oss-120b",
+}
+
+
+def _groq_model(env_var: str, default: str) -> str:
+    name = (os.getenv(env_var) or default).strip()
+    return _RETIRED_GROQ_MODELS.get(name, name)
+
+
+GROQ_MODEL: str = _groq_model("GROQ_MODEL", "openai/gpt-oss-120b")
+GROQ_FAST_MODEL: str = _groq_model("GROQ_FAST_MODEL", "openai/gpt-oss-20b")
+# gpt-oss models reason before answering; "low" keeps latency close to the
+# old Llama setup. One of: low | medium | high.
+GROQ_REASONING_EFFORT: str = os.getenv("GROQ_REASONING_EFFORT", "low")
 DEFAULT_LLM_PROVIDER: str = os.getenv("DEFAULT_LLM_PROVIDER", "gemini")
 
 # --- Rate limiting ---
