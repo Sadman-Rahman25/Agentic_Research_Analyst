@@ -11,7 +11,14 @@ from typing import Literal
 
 from langchain_core.language_models import BaseChatModel
 
-from src.config import GEMINI_API_KEY, GEMINI_MODEL, GROQ_API_KEY, GROQ_FAST_MODEL, GROQ_MODEL
+from src.config import (
+    GEMINI_API_KEY,
+    GEMINI_MODEL,
+    GROQ_API_KEY,
+    GROQ_FAST_MODEL,  # noqa: F401  (re-exported for agents)
+    GROQ_MODEL,
+    GROQ_REASONING_EFFORT,
+)
 
 Provider = Literal["gemini", "groq"]
 
@@ -57,10 +64,17 @@ def get_llm(
         # Allow per-agent model override; default to the strong model.
         model_name = model_override or GROQ_MODEL
 
-        return ChatGroq(
-            model=model_name,
-            temperature=temperature,
-            api_key=GROQ_API_KEY,
-        )
+        groq_kwargs: dict = {
+            "model": model_name,
+            "temperature": temperature,
+            "api_key": GROQ_API_KEY,
+        }
+        # Reasoning models (gpt-oss) accept an effort level; only pass it when
+        # the installed langchain-groq knows the field.
+        if model_name.startswith("openai/gpt-oss") and "reasoning_effort" in getattr(
+            ChatGroq, "model_fields", {}
+        ):
+            groq_kwargs["reasoning_effort"] = GROQ_REASONING_EFFORT
+        return ChatGroq(**groq_kwargs)
 
     raise ValueError(f"Unknown provider: {provider!r}. Use 'gemini' or 'groq'.")

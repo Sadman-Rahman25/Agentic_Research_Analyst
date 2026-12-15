@@ -6,7 +6,9 @@ A 5-agent LangGraph pipeline that produces citation-grounded research reports fr
 
 **Static showcase:** [25Sad/agentic-research-analyst-showcase](https://huggingface.co/spaces/25Sad/agentic-research-analyst-showcase) (browse 10 pre-computed evaluation reports)
 
-**Stack:** LangGraph, Groq (Llama-3.3-70B + Llama-3.1-8B), Tavily, arXiv, GitHub, Streamlit
+**Stack:** LangGraph, Groq (gpt-oss-120b + gpt-oss-20b), Tavily, arXiv, GitHub, Streamlit
+
+> Models: the evaluation below was run with Llama-3.3-70B + Llama-3.1-8B. Groq retired both on 16 Aug 2026, so the app now uses `openai/gpt-oss-120b` + `openai/gpt-oss-20b` (set `GROQ_MODEL` / `GROQ_FAST_MODEL` to override).
 
 ---
 
@@ -23,9 +25,9 @@ You can trust or distrust the report at a glance.
 ```mermaid
 graph TD
     Q([User Query])
-    P["1. Planner - Llama-3.3-70B<br/>Decomposes into 4-7 sub-questions"]
+    P["1. Planner - gpt-oss-120b<br/>Decomposes into 4-7 sub-questions"]
     R["2. Researchers - Tavily, arXiv, GitHub<br/>Parallel fan-out via asyncio"]
-    S["3. Synthesizer - Llama-3.1-8B<br/>Extracts claim + quote + URL"]
+    S["3. Synthesizer - gpt-oss-20b<br/>Extracts claim + quote + URL"]
     W["4. Writer - 70B with 8B fallback<br/>Markdown with [N] citations"]
     V["5. Verifier - 70B with 8B fallback<br/>Per-claim grounding verdicts"]
     F([Final Report + Grounding Score])

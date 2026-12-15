@@ -603,7 +603,7 @@ def render_welcome_html() -> str:
     <div style="background: #141414; border: 1px solid #1F1F1F; border-radius: 8px; padding: 12px 10px; text-align: center;">
       <div style="font-size: 10px; color: #5A5A5A; letter-spacing: 0.08em; margin-bottom: 6px;">STEP 1</div>
       <div style="font-size: 12px; color: #FFFFFF; font-weight: 500;">Plan</div>
-      <div style="font-size: 10px; color: #A8A8A8; margin-top: 4px;">Llama-3.3-70B</div>
+      <div style="font-size: 10px; color: #A8A8A8; margin-top: 4px;">gpt-oss-120b</div>
     </div>
     <div style="background: #141414; border: 1px solid #1F1F1F; border-radius: 8px; padding: 12px 10px; text-align: center;">
       <div style="font-size: 10px; color: #5A5A5A; letter-spacing: 0.08em; margin-bottom: 6px;">STEP 2</div>
@@ -613,12 +613,12 @@ def render_welcome_html() -> str:
     <div style="background: #141414; border: 1px solid #1F1F1F; border-radius: 8px; padding: 12px 10px; text-align: center;">
       <div style="font-size: 10px; color: #5A5A5A; letter-spacing: 0.08em; margin-bottom: 6px;">STEP 3</div>
       <div style="font-size: 12px; color: #FFFFFF; font-weight: 500;">Extract</div>
-      <div style="font-size: 10px; color: #A8A8A8; margin-top: 4px;">Llama-3.1-8B</div>
+      <div style="font-size: 10px; color: #A8A8A8; margin-top: 4px;">gpt-oss-20b</div>
     </div>
     <div style="background: #141414; border: 1px solid #1F1F1F; border-radius: 8px; padding: 12px 10px; text-align: center;">
       <div style="font-size: 10px; color: #5A5A5A; letter-spacing: 0.08em; margin-bottom: 6px;">STEP 4</div>
       <div style="font-size: 12px; color: #FFFFFF; font-weight: 500;">Compose</div>
-      <div style="font-size: 10px; color: #A8A8A8; margin-top: 4px;">Llama-3.3-70B</div>
+      <div style="font-size: 10px; color: #A8A8A8; margin-top: 4px;">gpt-oss-120b</div>
     </div>
     <div style="background: #141414; border: 1px solid #1F2A0A; border-radius: 8px; padding: 12px 10px; text-align: center;">
       <div style="font-size: 10px; color: #C5F560; letter-spacing: 0.08em; margin-bottom: 6px;">STEP 5</div>
@@ -677,7 +677,7 @@ with st.sidebar:
         """
 <div style="border-top: 1px solid #1F1F1F; padding-top: 14px; margin-top: 16px;">
   <div style="font-size: 11px; color: #5A5A5A; line-height: 1.7;">
-    Queries take 60-180 seconds. The pipeline calls Groq Llama-3.3-70B and Llama-3.1-8B with automatic fallback on rate-limit.
+    Queries take 60-180 seconds. The pipeline calls Groq gpt-oss-120b and gpt-oss-20b with automatic fallback on rate-limit.
   </div>
 </div>
 """,
@@ -843,7 +843,7 @@ else:
     st.markdown(
         """
 <div style="font-size: 11px; color: #5A5A5A; text-align: center; padding: 24px 0 8px; line-height: 1.6; border-top: 1px solid #1F1F1F; margin-top: 16px;">
-  Built with LangGraph · Groq Llama-3.3-70B + Llama-3.1-8B · Tavily · arXiv · GitHub · Streamlit
+  Built with LangGraph · Groq gpt-oss-120b + gpt-oss-20b · Tavily · arXiv · GitHub · Streamlit
 </div>
 """,
         unsafe_allow_html=True,
